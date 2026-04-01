@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Email App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>Mini Email App</h1>
+        <p class="subtitle">Gmail SMTP + IMAP on Netlify Functions</p>
+      </div>
+      <button id="refreshInboxBtn" type="button">Refresh Inbox</button>
+    </header>
+
+    <section class="compose card">
+      <h2>Send Email</h2>
+      <form id="sendForm">
+        <label for="to">To</label>
+        <input type="email" id="to" placeholder="recipient@gmail.com" required />
+
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" placeholder="Enter subject" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="6" placeholder="Write your email..." required></textarea>
+
+        <button type="submit">Send Email</button>
+      </form>
+      <div id="sendStatus" class="status"></div>
+    </section>
+
+    <section class="workspace">
+      <div class="card inbox-panel">
+        <div class="panel-header">
+          <h2>Inbox</h2>
+          <span id="inboxStatus" class="status muted">No emails loaded yet.</span>
+        </div>
+        <div id="inboxList" class="inbox-list"></div>
+      </div>
+
+      <div class="card reader-panel">
+        <div class="panel-header">
+          <h2>Email Reader</h2>
+        </div>
+        <div id="reader" class="reader-empty">Select an email to read.</div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
